@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康食谱搭配助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🥗 健康食谱搭配助手</h1>
+            <p class="subtitle">科学配餐，营养均衡</p>
+        </header>
+
+        <section class="profile-section">
+            <h2>个人档案</h2>
+            <div class="profile-form">
+                <div class="form-group">
+                    <label for="age">年龄</label>
+                    <input type="number" id="age" placeholder="例如：25" min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label for="gender">性别</label>
+                    <select id="gender">
+                        <option value="">请选择</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="weight">体重 (kg)</label>
+                    <input type="number" id="weight" placeholder="例如：65" min="30" max="300">
+                </div>
+                <div class="form-group">
+                    <label for="height">身高 (cm)</label>
+                    <input type="number" id="height" placeholder="例如：170" min="100" max="250">
+                </div>
+                <div class="form-group">
+                    <label for="activity">活动量</label>
+                    <select id="activity">
+                        <option value="">请选择</option>
+                        <option value="1.2">久坐不动</option>
+                        <option value="1.375">轻度活动</option>
+                        <option value="1.55">中度活动</option>
+                        <option value="1.725">高度活动</option>
+                        <option value="1.9">非常活跃</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="goal">目标</label>
+                    <select id="goal">
+                        <option value="">请选择</option>
+                        <option value="lose">减脂</option>
+                        <option value="maintain">保持</option>
+                        <option value="gain">增肌</option>
+                    </select>
+                </div>
+                <button id="calculateBtn" class="btn btn-primary">计算营养需求</button>
+            </div>
+        </section>
+
+        <section class="nutrition-summary" id="nutritionSummary" style="display: none;">
+            <h2>每日营养需求</h2>
+            <div class="nutrition-cards">
+                <div class="nutrition-card">
+                    <div class="card-icon">🔥</div>
+                    <div class="card-value" id="calories">0</div>
+                    <div class="card-label">热量 (千卡)</div>
+                </div>
+                <div class="nutrition-card">
+                    <div class="card-icon">🥩</div>
+                    <div class="card-value" id="protein">0g</div>
+                    <div class="card-label">蛋白质</div>
+                </div>
+                <div class="nutrition-card">
+                    <div class="card-icon">🍚</div>
+                    <div class="card-value" id="carbs">0g</div>
+                    <div class="card-label">碳水化合物</div>
+                </div>
+                <div class="nutrition-card">
+                    <div class="card-icon">🥑</div>
+                    <div class="card-value" id="fat">0g</div>
+                    <div class="card-label">脂肪</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="meal-section" id="mealSection" style="display: none;">
+            <h2>一日三餐搭配</h2>
+            <div class="meal-tabs">
+                <button class="tab-btn active" data-meal="breakfast">早餐</button>
+                <button class="tab-btn" data-meal="lunch">午餐</button>
+                <button class="tab-btn" data-meal="dinner">晚餐</button>
+            </div>
+
+            <div class="meal-content" id="mealContent">
+                <!-- 动态生成内容 -->
+            </div>
+
+            <button id="generateMealsBtn" class="btn btn-secondary">生成新搭配方案</button>
+        </section>
+
+        <section class="food-database" id="foodDatabase">
+            <h2>食物营养库</h2>
+            <div class="search-box">
+                <input type="text" id="foodSearch" placeholder="搜索食物名称...">
+                <select id="foodCategory">
+                    <option value="">所有分类</option>
+                    <option value="vegetable">蔬菜类</option>
+                    <option value="fruit">水果类</option>
+                    <option value="meat">肉类</option>
+                    <option value="grain">谷物类</option>
+                    <option value="dairy">乳制品</option>
+                    <option value="other">其他</option>
+                </select>
+            </div>
+            <div class="food-list" id="foodList">
+                <!-- 动态生成内容 -->
+            </div>
+        </section>
+
+        <section class="custom-meal" id="customMeal" style="display: none;">
+            <h2>自定义搭配</h2>
+            <div class="selected-foods">
+                <h3>已选食物</h3>
+                <div class="selected-list" id="selectedList">
+                    <p class="empty-message">暂无选择</p>
+                </div>
+                <div class="total-nutrition">
+                    <h4>总计营养</h4>
+                    <div class="total-info">
+                        <span>热量: <strong id="totalCalories">0</strong> 千卡</span>
+                        <span>蛋白质: <strong id="totalProtein">0</strong>g</span>
+                        <span>碳水: <strong id="totalCarbs">0</strong>g</span>
+                        <span>脂肪: <strong id="totalFat">0</strong>g</span>
+                    </div>
+                </div>
+                <button id="clearSelectionBtn" class="btn btn-secondary">清空选择</button>
+            </div>
+        </section>
+
+        <section class="tips-section">
+            <h2>健康小贴士</h2>
+            <div class="tips-container">
+                <div class="tip-item">
+                    <div class="tip-icon">💡</div>
+                    <div class="tip-content">
+                        <h4>均衡饮食</h4>
+                        <p>每餐应包含蛋白质、碳水化合物和脂肪，三大营养素缺一不可。</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">🥦</div>
+                    <div class="tip-content">
+                        <h4>多吃蔬菜</h4>
+                        <p>每天至少摄入300-500克蔬菜，提供丰富的维生素和膳食纤维。</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">💧</div>
+                    <div class="tip-content">
+                        <h4>充足饮水</h4>
+                        <p>每天饮水1500-1700毫升，促进新陈代谢和营养吸收。</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">⏰</div>
+                    <div class="tip-content">
+                        <h4>规律用餐</h4>
+                        <p>定时定量进餐，避免暴饮暴食，让消化系统保持规律工作。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
